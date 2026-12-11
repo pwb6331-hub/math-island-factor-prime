@@ -1,0 +1,1581 @@
+:root {
+      --primary: #1e88e5;
+      --primary-dark: #1565c0;
+      --secondary: #ff9800;
+      --accent: #4caf50;
+      --danger: #e53935;
+      --purple: #8e24aa;
+      --bg-sea: #e0f2fe;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+      --font-family: "Source Han Sans TW", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background: linear-gradient(180deg, #bae6fd 0%, #7dd3fc 40%, #38bdf8 100%);
+      min-height: 100vh;
+      color: var(--text-main);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 頂部導航列 */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid rgba(2, 132, 199, 0.2);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      font-size: 2rem;
+      background: #e0f2fe;
+      padding: 6px 10px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .brand-title h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0369a1;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-title p {
+      font-size: 0.75rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .top-stats {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .stat-pill {
+      background: #f1f5f9;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    .stat-pill.stars { color: #d97706; background: #fef3c7; border-color: #fde68a; }
+    .stat-pill.hearts { color: #dc2626; background: #fee2e2; border-color: #fecaca; }
+    .stat-pill.animals { color: #059669; background: #d1fae5; border-color: #a7f3d0; }
+
+    .header-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-header {
+      background: white;
+      border: 1px solid #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+    }
+
+    .btn-header:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+      transform: translateY(-1px);
+    }
+
+    /* 導航分頁切換 */
+    .nav-tabs {
+      display: flex;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 8px 12px;
+      gap: 8px;
+      overflow-x: auto;
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #475569;
+      white-space: nowrap;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .tab-btn.active {
+      background: #0284c7;
+      color: white;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+    }
+
+    /* 主要容器 */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* 地圖檢視 (3D 學習島嶼群) */
+    .island-map-container {
+      background: radial-gradient(circle at 50% 50%, #7dd3fc 0%, #0284c7 100%);
+      border-radius: 24px;
+      padding: 30px 20px;
+      box-shadow: inset 0 2px 15px rgba(0,0,0,0.1), 0 15px 30px rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+      border: 4px solid #ffffff;
+      min-height: 640px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* 海水水波動畫 */
+    .sea-wave {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      top: -50%;
+      left: -50%;
+      background: radial-gradient(ellipse at center, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 70%);
+      animation: waterRotate 30s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes waterRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .map-header-banner {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 12px 24px;
+      border-radius: 16px;
+      max-width: 700px;
+      margin: 0 auto 24px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border: 2px solid #bae6fd;
+    }
+
+    .map-header-banner h2 {
+      color: #0369a1;
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .map-header-banner p {
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    /* 3D 浮島排列區塊 */
+    .archipelago {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      position: relative;
+      z-index: 10;
+      margin-bottom: 24px;
+    }
+
+    .island-card {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+      border: 3px solid #e2e8f0;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .island-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: #38bdf8;
+      box-shadow: 0 20px 30px rgba(2, 132, 199, 0.25);
+    }
+
+    .island-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .island-icon {
+      font-size: 2.2rem;
+      background: #f0f9ff;
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .island-info h3 {
+      font-size: 1.15rem;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .island-info .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .island-desc {
+      font-size: 0.85rem;
+      color: #64748b;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .island-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px dashed #e2e8f0;
+    }
+
+    .island-stars {
+      color: #f59e0b;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .island-animal-badge {
+      background: #fef08a;
+      color: #854d0e;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 中央金色榮耀旗幟區 */
+    .central-sanctuary {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+      border: 3px solid #fef08a;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .flag-pole {
+      font-size: 3rem;
+      transition: all 0.5s;
+    }
+
+    .flag-raised {
+      animation: flagWave 2s infinite ease-in-out;
+    }
+
+    @keyframes flagWave {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    .gold-flag-btn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 9999px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.4);
+      transition: all 0.2s;
+    }
+
+    .gold-flag-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.6);
+    }
+
+    /* 內容視圖共用樣式 (章節學習、測驗、實驗島) */
+    .view-container {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .view-container.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .content-box {
+      background: white;
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      border: 2px solid #e2e8f0;
+      margin-bottom: 24px;
+    }
+
+    .box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .box-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .box-title h2 {
+      font-size: 1.5rem;
+      color: #0f172a;
+    }
+
+    .box-title .badge {
+      background: #0284c7;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* 課本重點整理排版 */
+    .topic-section {
+      margin-bottom: 28px;
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 20px;
+      border-left: 6px solid #0284c7;
+    }
+
+    .topic-section h3 {
+      font-size: 1.2rem;
+      color: #0369a1;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topic-section p, .topic-section li {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #334155;
+      margin-bottom: 8px;
+    }
+
+    .topic-section ul {
+      padding-left: 24px;
+      margin-bottom: 12px;
+    }
+
+    .rule-box {
+      background: #ecfeff;
+      border: 1px solid #a5f3fc;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 12px 0;
+    }
+
+    .rule-box.important {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .rule-box.trap {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .rule-title {
+      font-weight: 800;
+      color: #0891b2;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rule-box.important .rule-title {
+      color: #d97706;
+    }
+
+    .rule-box.trap .rule-title {
+      color: #dc2626;
+    }
+
+    .math-formula {
+      font-family: "Courier New", Courier, monospace;
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 互動測驗卡片 */
+    .quiz-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+      transition: all 0.2s;
+    }
+
+    .quiz-card:hover {
+      border-color: #bae6fd;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .quiz-number {
+      font-weight: 800;
+      color: #0284c7;
+      background: #e0f2fe;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .quiz-question {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .quiz-options.grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .option-btn {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      padding: 12px 16px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option-btn:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+      color: #15803d !important;
+    }
+
+    .option-btn.wrong {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #b91c1c !important;
+    }
+
+    .option-key {
+      background: #e2e8f0;
+      color: #475569;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .quiz-explanation {
+      display: none;
+      background: #f8fafc;
+      border-left: 4px solid #0284c7;
+      padding: 14px 18px;
+      border-radius: 0 12px 12px 0;
+      font-size: 0.9rem;
+      color: #334155;
+      line-height: 1.6;
+      margin-top: 14px;
+    }
+
+    .quiz-explanation.show {
+      display: block;
+      animation: fadeIn 0.3s;
+    }
+
+    /* 實驗島 1：質數篩法與密碼模擬器 */
+    .sieve-board {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      max-width: 600px;
+      margin: 20px auto;
+    }
+
+    .sieve-cell {
+      aspect-ratio: 1;
+      background: #f1f5f9;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #334155;
+      transition: all 0.3s;
+      cursor: default;
+      border: 1px solid #e2e8f0;
+    }
+
+    .sieve-cell.prime {
+      background: #fef08a;
+      color: #854d0e;
+      border-color: #facc15;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
+      transform: scale(1.05);
+      font-weight: 900;
+    }
+
+    .sieve-cell.composite-2 { background: #fee2e2; color: #991b1b; opacity: 0.45; }
+    .sieve-cell.composite-3 { background: #e0e7ff; color: #3730a3; opacity: 0.45; }
+    .sieve-cell.composite-5 { background: #dcfce7; color: #166534; opacity: 0.45; }
+    .sieve-cell.composite-7 { background: #fae8ff; color: #86198f; opacity: 0.45; }
+    .sieve-cell.special-one { background: #cbd5e1; color: #64748b; opacity: 0.3; }
+
+    .sieve-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .btn-step {
+      background: #0284c7;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-step:hover { background: #0369a1; }
+    .btn-step:disabled { background: #94a3b8; cursor: not-allowed; }
+
+    /* 實驗島 2：彩虹矩形與短除法模擬器 */
+    .rainbow-canvas-container {
+      background: #fafafa;
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin: 20px 0;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rainbow-factors-display {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .factor-bubble {
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      border: 2px solid #7dd3fc;
+    }
+
+    /* 短除法展示梯級 */
+    .short-division-board {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 480px;
+      margin: 0 auto;
+      border: 2px solid #e2e8f0;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    .ladder-step {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .ladder-divisor {
+      color: #dc2626;
+      width: 45px;
+      text-align: right;
+      padding-right: 10px;
+    }
+
+    .ladder-bracket {
+      border-left: 3px solid #334155;
+      border-bottom: 3px solid #334155;
+      padding: 4px 16px;
+      min-width: 140px;
+      text-align: center;
+      color: #0f172a;
+    }
+
+    .ladder-last-quotient {
+      padding-left: 55px;
+      color: #16a34a;
+      font-weight: 800;
+    }
+
+    /* 名詞配對連連看 */
+    .match-game-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .match-card {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .match-card:hover {
+      background: #f1f5f9;
+      border-color: #0284c7;
+    }
+
+    .match-card.selected {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.3);
+    }
+
+    .match-card.matched {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #15803d;
+      cursor: default;
+      opacity: 0.6;
+    }
+
+    /* 會考小船狀態 */
+    .boat-dashboard {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: white;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 16px rgba(2, 132, 199, 0.25);
+    }
+
+    .hearts-container {
+      display: flex;
+      gap: 6px;
+      font-size: 1.5rem;
+    }
+
+    /* 動物園收容所 (星星解鎖獎勵) */
+    .animal-habitat {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 16px;
+      padding: 16px;
+      background: #f0fdf4;
+      border-radius: 16px;
+      border: 2px dashed #86efac;
+    }
+
+    .animal-slot {
+      background: white;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      border: 1px solid #bbf7d0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .animal-slot.locked {
+      opacity: 0.3;
+      filter: grayscale(1);
+    }
+
+    /* Modal 浮動提示彈窗 */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 24px;
+      padding: 30px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-icon {
+      font-size: 3.5rem;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 1.5rem;
+      color: #0f172a;
+      margin-bottom: 12px;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      font-size: 1rem;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .modal-btn {
+      background: #0284c7;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+
+    /* 頁尾 */
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #0369a1;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.8);
+      margin-top: 30px;
+      border-top: 1px solid rgba(2, 132, 199, 0.2);
+    }
+
+    /* 語音按鈕 */
+    .btn-speak {
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: #0369a1;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      margin-left: 8px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-speak:hover {
+      background: #bae6fd;
+    }
+
+    /* 倒數計時器 badge */
+    .timer-badge {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #dc2626;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* 響應式微調 */
+    @media (max-width: 640px) {
+      header {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .top-stats {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .sieve-board {
+        gap: 3px;
+      }
+      .sieve-cell {
+        font-size: 0.75rem;
+      }
+      .content-box {
+        padding: 16px;
+      }
+    }
+  
+    /* =====================================================================
+       3D 立體微縮沙盒學習島模組 (Isometric Diorama Island Styles)
+       ===================================================================== */
+    .diorama-sandbox-card {
+      position: relative;
+      background: radial-gradient(ellipse at 50% 45%, #a5f3fc 0%, #38bdf8 50%, #0369a1 100%);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 4px solid #ffffff;
+      box-shadow: inset 0 2px 25px rgba(0,0,0,0.18), 0 20px 40px rgba(2, 132, 199, 0.28);
+      margin-bottom: 24px;
+      user-select: none;
+    }
+
+    .diorama-viewbox {
+      position: relative;
+      width: 100%;
+      height: 600px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 3D 浮動立體 Pin 標籤 (仿原圖圓角藥丸風格) */
+    .diorama-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 30;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .diorama-pin:hover {
+      transform: translate(-50%, -60%) scale(1.12);
+      z-index: 50;
+    }
+
+    .diorama-pin.active {
+      transform: translate(-50%, -65%) scale(1.18);
+      z-index: 60;
+    }
+
+    .pin-pill {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      padding: 5px 12px 5px 6px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18), 0 2px 4px rgba(0,0,0,0.1);
+      border: 2px solid #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    .pin-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: white;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.4);
+    }
+
+    /* 各種色彩的標籤分類 */
+    .pin-blue .pin-icon { background: #0284c7; }
+    .pin-blue .pin-pill { border-color: #7dd3fc; }
+
+    .pin-orange .pin-icon { background: #ea580c; }
+    .pin-orange .pin-pill { border-color: #fdba74; }
+
+    .pin-green .pin-icon { background: #16a34a; }
+    .pin-green .pin-pill { border-color: #86efac; }
+
+    .pin-purple .pin-icon { background: #9333ea; }
+    .pin-purple .pin-pill { border-color: #d8b4fe; }
+
+    .pin-red .pin-icon { background: #dc2626; }
+    .pin-red .pin-pill { border-color: #fca5a5; }
+
+    .pin-gold .pin-icon { background: #d97706; }
+    .pin-gold .pin-pill { border-color: #fde047; }
+
+    /* 浮動小動畫 */
+    .float-slow {
+      animation: floatAnim 4s ease-in-out infinite;
+    }
+    .float-delay-1 { animation-delay: 1s; }
+    .float-delay-2 { animation-delay: 2s; }
+    .float-delay-3 { animation-delay: 3s; }
+
+    @keyframes floatAnim {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* 海上小船巡弋動畫 */
+    .sea-boat-1 {
+      position: absolute;
+      top: 50%;
+      left: 18%;
+      font-size: 1.8rem;
+      z-index: 15;
+      animation: boatCruise1 24s linear infinite;
+    }
+
+    @keyframes boatCruise1 {
+      0% { transform: translate(0, 0) rotate(15deg); }
+      50% { transform: translate(80px, -40px) rotate(-5deg); }
+      100% { transform: translate(0, 0) rotate(15deg); }
+    }
+
+    .sea-plane {
+      position: absolute;
+      top: 15%;
+      left: 10%;
+      font-size: 2.2rem;
+      z-index: 25;
+      animation: planeFly 20s linear infinite;
+      filter: drop-shadow(10px 20px 10px rgba(0,0,0,0.15));
+    }
+
+    @keyframes planeFly {
+      0% { transform: translate(0, 0) rotate(35deg) scale(0.9); }
+      100% { transform: translate(700px, 350px) rotate(35deg) scale(0.9); }
+    }
+
+    .hot-air-balloon {
+      position: absolute;
+      bottom: 25%;
+      right: 14%;
+      font-size: 2.4rem;
+      z-index: 25;
+      animation: balloonDrift 6s ease-in-out infinite;
+    }
+
+    @keyframes balloonDrift {
+      0%, 100% { transform: translateY(0px) rotate(2deg); }
+      50% { transform: translateY(-16px) rotate(-2deg); }
+    }
+
+    /* 點擊標籤彈出的精美抽屜簡介卡 */
+    .pin-popup-drawer {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 16px 22px;
+      border-radius: 20px;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.22);
+      border: 3px solid #7dd3fc;
+      z-index: 100;
+      width: 90%;
+      max-width: 540px;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pin-popup-drawer.show {
+      transform: translateX(-50%) translateY(0%);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0369a1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-desc {
+      font-size: 0.9rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .drawer-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .view-mode-switch {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .btn-mode-toggle {
+      background: white;
+      border: 2px solid #bae6fd;
+      padding: 8px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      color: #0284c7;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-mode-toggle.active {
+      background: #0284c7;
+      color: white;
+      border-color: #0284c7;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+
+  
+    /* =====================================================================
+       會考圖解動畫島專用樣式 (Interactive Diagram Slide Deck Styles)
+       ===================================================================== */
+    .diagram-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: #f1f5f9;
+      padding: 10px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn-q-select {
+      background: white;
+      border: 2px solid #cbd5e1;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-q-select:hover {
+      background: #f8fafc;
+      border-color: #0284c7;
+      color: #0284c7;
+    }
+
+    .btn-q-select.active {
+      background: #0284c7;
+      color: white;
+      border-color: #0284c7;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+    }
+
+    .slide-deck-player {
+      background: #ffffff;
+      border: 3px solid #e2e8f0;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+    }
+
+    .slide-player-header {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: white;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #334155;
+    }
+
+    .slide-title-group h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slide-source-tag {
+      background: #dc2626;
+      color: white;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-weight: 800;
+    }
+
+    .slide-stepper {
+      display: flex;
+      gap: 8px;
+    }
+
+    .step-pill {
+      background: #334155;
+      color: #94a3b8;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .step-pill.active {
+      background: #0284c7;
+      color: white;
+      box-shadow: 0 0 10px rgba(2, 132, 199, 0.6);
+    }
+
+    .slide-stage-body {
+      padding: 28px;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #f8fafc;
+    }
+
+    .slide-screen {
+      animation: fadeIn 0.35s ease-out;
+    }
+
+    .visual-canvas-card {
+      background: white;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 20px;
+      margin: 16px 0;
+      text-align: center;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .slide-controls-footer {
+      background: white;
+      border-top: 2px solid #f1f5f9;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .slide-btn {
+      background: #0284c7;
+      color: white;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slide-btn:hover {
+      background: #0369a1;
+      transform: translateY(-1px);
+    }
+
+    .slide-btn.secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .slide-btn.secondary:hover {
+      background: #cbd5e1;
+    }
+
+  
+    /* =====================================================================
+       NONOBALANA 現代極簡奢華展館切換器與視覺卡片 (Pavilion Styles)
+       ===================================================================== */
+    .pavilion-switch-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .pavilion-tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pavilion-tab-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      border-color: #93c5fd;
+    }
+
+    .pavilion-tab-btn.active {
+      background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+      border-color: #10b981;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.18);
+    }
+
+    .pavilion-tab-btn#btn-pavilion-exam22.active {
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      border-color: #ef4444;
+      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.18);
+    }
+
+    .pavilion-tab-btn#btn-pavilion-lcm.active {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border-color: #f97316;
+      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.18);
+    }
+
+    .pavilion-tab-btn#btn-pavilion-ch2.active {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border-color: #3b82f6;
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.18);
+    }
+
+    .pavilion-icon {
+      font-size: 2.2rem;
+      flex-shrink: 0;
+      background: #f8fafc;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .pavilion-text {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .pavilion-text strong {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.3px;
+    }
+
+    .pavilion-text small {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .pavilion-badge {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      background: #dcfce7;
+      color: #15803d;
+      border: 1px solid #86efac;
+    }
+
+    .pavilion-badge.gold {
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .pavilion-badge.purple {
+      background: #f3e8ff;
+      color: #7e22ce;
+      border-color: #d8b4fe;
+    }
+
+    /* 展館專屬 NONOBALANA 時尚視覺橫幅 */
+    .pavilion-hero-banner {
+      display: flex;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+      position: relative;
+    }
+
+    @media (max-width: 768px) {
+      .pavilion-hero-banner {
+        flex-direction: column;
+      }
+    }
+
+    .hero-image-wrap {
+      flex: 0 0 280px;
+      height: 180px;
+      position: relative;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    @media (max-width: 768px) {
+      .hero-image-wrap {
+        flex: auto;
+        height: 150px;
+      }
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .pavilion-hero-banner:hover .hero-image-wrap img {
+      transform: scale(1.05);
+    }
+
+    .hero-content {
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex-grow: 1;
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .hero-pill {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    .hero-pill.accent {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+
+    .hero-pill.gold {
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .hero-content h3 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .hero-content p {
+      font-size: 0.9rem;
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+/* pavilion inline style moved from body */
+.geo-grid { stroke: rgba(2, 132, 199, 0.25); stroke-width: 1.2; fill: none; }
+                  .geo-equator { stroke: #ec4899; stroke-width: 2.2; fill: none; stroke-dasharray: 6,4; }
+                  .canal-line { stroke: #ef4444; stroke-width: 3.5; stroke-dasharray: 4,3; }
